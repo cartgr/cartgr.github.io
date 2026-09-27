@@ -1,13 +1,14 @@
 // Static downloads of the leaderboard data, emitted at build time from the same file the page renders. The
 // filenames derive from the benchmark name (lib/data.js DOWNLOADS), so renaming the benchmark renames them too.
 import data from '../../votebench/data/leaderboard.json';
+import reasoning from '../../votebench/data/reasoning.json';
 import { DOWNLOADS } from '../../votebench/lib/data';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [{ file: DOWNLOADS.json }, { file: DOWNLOADS.csv }];
+  return [{ file: DOWNLOADS.json }, { file: DOWNLOADS.csv }, { file: 'votebench-reasoning.json' }];
 }
 
 const SOURCES = ['polis', 'global_dialogues', 'remesh', 'gsc', 'makeorg'];
@@ -56,6 +57,9 @@ function csv() {
 }
 
 export function GET(request, { params }) {
+  if (params.file === 'votebench-reasoning.json') {
+    return new Response(JSON.stringify(reasoning, null, 2), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+  }
   if (params.file === DOWNLOADS.csv) {
     return new Response(csv(), { headers: { 'Content-Type': 'text/csv; charset=utf-8' } });
   }

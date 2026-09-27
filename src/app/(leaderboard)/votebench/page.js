@@ -2,6 +2,8 @@
 // rendered into the static HTML. Only the table (sorting, mobile task switch), the theme toggle and the copy button
 // run on the client.
 import data from './data/leaderboard.json';
+import reasoning from './data/reasoning.json';
+import ReasoningFigure from './components/ReasoningFigure';
 import LeaderboardTable from './components/LeaderboardTable';
 import { ScalingFigure, DotPlot } from './components/Figures';
 import Wordmark from './components/Wordmark';
@@ -261,6 +263,11 @@ export default function LeaderboardPage() {
           lead="Log loss for each model family, smallest to largest, against the task’s reference (dashed). Families are placed by size tier; the horizontal axis is not a parameter count."
         >
           <ScalingFigure rows={done} data={data} />
+        </Section>
+
+        <Section id="reasoning" title="Reasoning scaling"
+          lead="GPT-5.6 Luna at different reasoning efforts, using the same calibrated prompts and held-out votes.">
+          <ReasoningFigure reasoning={reasoning} rows={done} data={data} />
         </Section>
 
         <Section id="breakdowns" title="Breakdowns">

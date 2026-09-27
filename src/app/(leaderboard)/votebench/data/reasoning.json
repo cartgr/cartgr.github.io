@@ -1,0 +1,133 @@
+{
+  "aggregation": "Equal-study mean over 32 studies per task",
+  "arms": [
+    {
+      "cost_usd_including_retries": 7.04270852,
+      "effort": "low",
+      "provenance": {
+        "aggregate": {
+          "run_file": "luna-cal3/aggregate/index.json",
+          "sha256": "8998e5dfd4b2a3411e3534b991912a14cd980f5381d5551dada7065ee114a7e0"
+        },
+        "manifest": {
+          "run_file": "luna-cal3/proposal/manifest.json",
+          "sha256": "c34175999514f2c5c22d7963aa27ee054073469001e72640d384d71489797d67"
+        },
+        "summary": {
+          "run_file": "luna-cal3/run/summary.json",
+          "sha256": "b2840e14ec8a3654b88fe62a5f6c1e87a4d0de817a87ce9ef6dde556a20ac735"
+        }
+      },
+      "reasoning_allowance": 4096,
+      "results": {
+        "matrix_completion": {
+          "accepted_requests": 1106,
+          "accuracy": 0.6580515087349152,
+          "brier": 0.4860277771042461,
+          "log_loss": 1.1352062071994609,
+          "reasoning_tokens_per_request": 374.82007233273055,
+          "studies": 32
+        },
+        "new_statement_prediction": {
+          "accepted_requests": 1153,
+          "accuracy": 0.6555380394345238,
+          "brier": 0.4720463521000876,
+          "log_loss": 0.8654997791558321,
+          "reasoning_tokens_per_request": 391.3156981786644,
+          "studies": 32
+        }
+      },
+      "run": "luna-cal3",
+      "status": "complete"
+    },
+    {
+      "cost_usd_including_retries": 8.44763666,
+      "effort": "medium",
+      "provenance": {
+        "aggregate": {
+          "run_file": "luna-reasoning-medium-v1/aggregate/index.json",
+          "sha256": "ac60c928a58a23e2dade08934d92db80e66d50072c4d1ed8781cbde758731bf0"
+        },
+        "manifest": {
+          "run_file": "luna-reasoning-medium-v1/proposal/manifest.json",
+          "sha256": "8afc1d5a7f9267927cb579b50317bc898e24378039ecbe108f44a72b124549c0"
+        },
+        "summary": {
+          "run_file": "luna-reasoning-medium-v1/run/summary.json",
+          "sha256": "e5d0425bdf7d75dc95d2f73f315c23e4a528512ec27d5d55935d9a8663821543"
+        }
+      },
+      "reasoning_allowance": 24576,
+      "results": {
+        "matrix_completion": {
+          "accepted_requests": 1106,
+          "accuracy": 0.678357162604982,
+          "brier": 0.45837637281082505,
+          "log_loss": 1.1168714563638904,
+          "reasoning_tokens_per_request": 858.5443037974684,
+          "studies": 32
+        },
+        "new_statement_prediction": {
+          "accepted_requests": 1153,
+          "accuracy": 0.6812509300595238,
+          "brier": 0.44849308556843787,
+          "log_loss": 0.8362142633416048,
+          "reasoning_tokens_per_request": 910.357328707719,
+          "studies": 32
+        }
+      },
+      "run": "luna-reasoning-medium-v1",
+      "status": "complete"
+    },
+    {
+      "cost_usd_including_retries": 16.96550964,
+      "effort": "high",
+      "provenance": {
+        "aggregate": {
+          "run_file": "luna-reasoning-high-resumed-v2/aggregate/index.json",
+          "sha256": "c7c74ca26411b54ebd51bfe364e1e8fa8840f606b40c42c49eef4e6464e16220"
+        },
+        "manifest": {
+          "run_file": "luna-reasoning-high-continuation2-v1-shard-00/proposal/manifest.json",
+          "sha256": "27a28e650eb451c17cf9e1838c7b6183b4defd90b9d61ef987805f2d7a3735a2"
+        },
+        "merge": {
+          "run_file": "luna-reasoning-high-resumed-v2/records/merge.json",
+          "sha256": "177162d122222a818196cd2ebaaeb458363bb456cb0e2674ddea8321e7d08c6b"
+        },
+        "summary": {
+          "run_file": "luna-reasoning-high-resumed-v2/run/summary.json",
+          "sha256": "bad049aabecf346e87dde3302886c640370ec69c65eaac4fd7b8ce1d1a08f3c6"
+        }
+      },
+      "reasoning_allowance": 24576,
+      "results": {
+        "matrix_completion": {
+          "accepted_requests": 1106,
+          "accuracy": 0.686464682582151,
+          "brier": 0.433326105453568,
+          "log_loss": 0.9793361411943955,
+          "reasoning_tokens_per_request": 3980.478300180832,
+          "studies": 32
+        },
+        "new_statement_prediction": {
+          "accepted_requests": 1153,
+          "accuracy": 0.6877269345238095,
+          "brier": 0.4304088186660647,
+          "log_loss": 0.8059656564849241,
+          "reasoning_tokens_per_request": 3237.8560277536862,
+          "studies": 32
+        }
+      },
+      "run": "luna-reasoning-high-resumed-v2",
+      "status": "complete"
+    }
+  ],
+  "axis": "Mean reasoning tokens per accepted request, separately for each task; retries excluded",
+  "comparison_note": "Low is historical and used a 4096-token reasoning allowance; medium and high use 24576. Effort, allowance and run date vary.",
+  "condition": "calibrated-v1",
+  "generated_at_utc": "2026-09-27T11:42:35.607165+00:00",
+  "model": "GPT-5.6 Luna",
+  "pending": [],
+  "schema_version": 1
+}
