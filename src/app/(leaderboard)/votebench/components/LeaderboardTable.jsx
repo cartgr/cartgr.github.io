@@ -124,7 +124,7 @@ export default function LeaderboardTable({ rows }) {
     return ascending ? 'ascending' : 'descending';
   };
   const hideTask = (task) => task !== rankTask;
-  const captionText = `Equal-study mean over the 32 studies of each task. ↓ lower is better, ↑ higher is better. Won counts studies where a system’s log loss is below the task’s reference. Rank orders systems by log loss on ${TASKS.find((t) => t.id === rankTask).label.toLowerCase()}; select any header to sort. Ranks and bold values use all eligible systems, including hidden baselines.`;
+  const captionText = `Equal-study mean over 32 studies per task (↓ lower is better, ↑ higher is better). Won counts studies where a system beats the task’s reference on log loss. Ranked by log loss on ${TASKS.find((t) => t.id === rankTask).label.toLowerCase()}; select any header to sort. Ranks and bold values include hidden baselines.`;
   const colCount = 3 + TASKS.length * METRICS.length;
 
   const header = (task, m, i) => (
@@ -214,10 +214,8 @@ export default function LeaderboardTable({ rows }) {
       </p>
       <div className="mb-4 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-3xl text-[13px] leading-relaxed text-ink2">
-          Featured baselines: response prior, matrix factorization, embedding logistic, and STUMP.
-          Matrix factorization and embedding logistic were selected for their observed performance on the two tasks;
-          response prior is a simple reference, and STUMP is a published-method comparison.
-          The breakdown figures include all full-coverage baselines; downloads also include partial-coverage results.
+          Showing four featured baselines: response prior (a simple reference), STUMP (a published method), and matrix
+          factorization and embedding logistic (chosen for their observed performance).
         </p>
         <button
           type="button"

@@ -54,6 +54,17 @@ function Section({ id, title, children, lead }) {
   );
 }
 
+function Disclosure({ label, children }) {
+  return (
+    <details className="group mt-4">
+      <summary className="focus-ring w-fit cursor-pointer rounded-sm border border-rule px-3 py-1.5 text-[13px] text-ink2 hover:text-ink">
+        <span className="group-open:hidden">{label}</span><span className="hidden group-open:inline">Hide</span>
+      </summary>
+      <div className="mt-4 space-y-8">{children}</div>
+    </details>
+  );
+}
+
 function Blurb() {
   const [first, second] = blurb();
   return (
@@ -225,7 +236,7 @@ export default function LeaderboardPage() {
 
         <Section id="results" title="Leaderboard">
           <LeaderboardTable rows={rows} />
-          <div className="prose-lb mt-4 max-w-prose space-y-1.5 text-[13px] leading-[20px] text-ink2">
+          <div className="mt-4 max-w-[46rem] space-y-1.5 text-[13px] leading-[20px] text-ink2">
             <p>
               <span className="inline-flex items-center gap-1.5 align-middle"><Marker kind="closed" /> API model</span>
               <span className="px-2 text-ink3">·</span>
@@ -234,25 +245,14 @@ export default function LeaderboardPage() {
               <span className="inline-flex items-center gap-1.5 align-middle"><Marker kind="baseline" /> classical baseline</span>
             </p>
             <p>
-              The reference for each task is fixed in advance as the classical baseline with the lowest log loss on that
-              task: {refMC ? refMC.name.toLowerCase() : 'the fixed reference'} for matrix completion and {refNS ? refNS.name.toLowerCase() : 'the fixed reference'} for
-              new-statement prediction. A reference row shows “—” under Won.
-            </p>
-            <p>
-              Classical baselines are fitted on every visible response in a study. Language models see one shared study
-              context, which for large studies is a random sample of participants (always including the person being
-              predicted). “—” in a task’s columns means the method does not apply to that task.
-            </p>
-            {data.models.some((m) => m.output_validation_amendment) && (
-              <p>
-                Qwen3-30B includes one recorded syntax-only repair.{' '}
-                <a href="#output-validation-amendment" className="underline underline-offset-2">See the output-validation amendment</a>.
-              </p>
-            )}
-            <p>
-              Cost is the list-price API spend for the full batch of {data.benchmark.cells.toLocaleString('en-US')} predictions,
-              including retried requests. Open-weight models run on a university cluster and baselines on CPUs, so
-              neither has an API cost.
+              Each task’s reference is the classical baseline with the lowest log loss, fixed in advance
+              ({refMC ? refMC.name.toLowerCase() : 'the fixed reference'} and {refNS ? refNS.name.toLowerCase() : 'the fixed reference'}).
+              Baselines are fitted on every visible response; language models see one shared study context, a random sample
+              of participants for large studies. “—” means a method does not apply to a task. Cost is list-price API spend
+              for all {data.benchmark.cells.toLocaleString('en-US')} predictions, including retries.
+              {data.models.some((m) => m.output_validation_amendment) && (
+                <> Qwen3-30B includes one recorded syntax-only repair (<a href="#output-validation-amendment" className="underline underline-offset-2">amendment</a>).</>
+              )}
             </p>
           </div>
         </Section>
@@ -260,7 +260,7 @@ export default function LeaderboardPage() {
         <Section
           id="scaling"
           title="Scaling"
-          lead="Log loss for each model family, smallest to largest, against the task’s reference (dashed). Families are placed by size tier; the horizontal axis is not a parameter count."
+          lead="Log loss within each model family, smallest to largest. Positions are size tiers, not parameter counts; the dashed line is the task’s reference."
         >
           <ScalingFigure rows={done} data={data} />
         </Section>
@@ -276,24 +276,24 @@ export default function LeaderboardPage() {
           <div className="mt-4"><DotPlot rows={done} data={data} /></div>
 
           <h3 className="mt-12 text-[15px] font-semibold text-ink">By platform</h3>
-          <p className="mt-1 max-w-prose text-[14px] leading-[22px] text-ink2">
+          <p className="mt-1 max-w-[46rem] text-[14px] leading-[22px] text-ink2">
             Platforms differ in their response scales, so their log losses are not comparable with each other; compare
             systems within a column.
           </p>
-          <div className="mt-4 space-y-8">{TASKS.map((t) => (
+          <Disclosure label="Show platform tables">{TASKS.map((t) => (
               <SourceTable key={t.id} task={t} rows={ranked(t.id)} sources={sourcesFor(t.id)} counts={studiesPerSource()} />
-            ))}</div>
+            ))}</Disclosure>
 
           <h3 className="mt-12 text-[15px] font-semibold text-ink">Calibration and the probability floor</h3>
-          <p className="mt-1 max-w-prose text-[14px] leading-[22px] text-ink2">
+          <p className="mt-1 max-w-[46rem] text-[14px] leading-[22px] text-ink2">
             Log loss punishes a confident miss without limit. As a declared sensitivity analysis, every system’s
-            probabilities are floored at 0.01 and renormalized, identically for models and baselines. Raw scores remain
-            the primary result. A large change means the raw score was driven by a few near-certain wrong answers.
+            probabilities are floored at 0.01 and renormalized. Raw scores remain primary; a large change means a few
+            near-certain wrong answers drove the raw score.
           </p>
-          <div className="mt-4 space-y-8">{TASKS.map((t) => <FloorTable key={t.id} task={t} />)}</div>
+          <Disclosure label="Show calibration tables">{TASKS.map((t) => <FloorTable key={t.id} task={t} />)}</Disclosure>
 
           <h3 className="mt-12 text-[15px] font-semibold text-ink">Prompt condition</h3>
-          <p className="mt-1 max-w-prose text-[14px] leading-[22px] text-ink2">
+          <p className="mt-1 max-w-[46rem] text-[14px] leading-[22px] text-ink2">
             Every model is evaluated under one declared prompt. It was chosen on GPT-5.6 Luna, before any other model ran,
             by a rule fixed in advance: adopt the calibration instruction only if it improved raw log loss by at least 0.02
             on a task and worsened neither.
@@ -319,7 +319,7 @@ export default function LeaderboardPage() {
               guess.
             </p>
 
-            <h3 className="pt-2 text-[15px] font-semibold text-ink">Data</h3>
+            <h3 className="pt-2 text-[15px] font-semibold text-ink">Studies</h3>
           </div>
           <div className="mt-3 max-w-[40rem] overflow-x-auto">
             <table className="w-full border-collapse border-y-[1.5px] border-ink text-[14px]">
@@ -413,14 +413,6 @@ export default function LeaderboardPage() {
                 Original responses and failure records are retained; the downloadable data records the amendment.
               </p>
             ))}
-
-            <h3 className="pt-2 text-[15px] font-semibold text-ink">Baselines</h3>
-            <p>
-              Classical methods are fitted separately to each study, on every visible response in it. They range from
-              response-frequency priors through neighbourhood methods to a low-rank categorical matrix factorization.
-              Fits that fail a size-aware convergence test are reported as missing rather than scored. Every method is
-              described under <a href="#baselines" className="text-ink">Baselines</a>.
-            </p>
           </div>
         </Section>
 
@@ -460,24 +452,18 @@ export default function LeaderboardPage() {
         </Section>
 
         <Section id="data" title="Data">
-          <div className="prose-lb max-w-prose space-y-3 text-[16px] leading-[26px] text-ink2">
+          <div className="prose-lb max-w-[46rem] space-y-3 text-[16px] leading-[26px] text-ink2">
             <p>
-              Every number on this page is generated from the benchmark’s frozen score files. The same results can be
-              downloaded as <a href={`/data/${DOWNLOADS.json}`} className="text-ink">JSON</a> or{' '}
-              <a href={`/data/${DOWNLOADS.csv}`} className="text-ink">CSV</a>, including per-platform means and
-              floored scores.
+              Every number on this page is generated from the benchmark’s frozen score files. Download the results as{' '}
+              <a href={`/data/${DOWNLOADS.json}`} className="text-ink">JSON</a> or{' '}
+              <a href={`/data/${DOWNLOADS.csv}`} className="text-ink">CSV</a>, including per-platform means and floored scores.
+            </p>
+            <p id="changelog" className="scroll-mt-6 text-[14px] leading-[22px]">
+              <span className="font-semibold text-ink">Changelog.</span>{' '}
+              <span className="num">{asOf}</span> · {VERSION}, preliminary: {done.filter((r) => r.kind !== 'baseline').length} models
+              and {done.filter((r) => r.kind === 'baseline').length} classical baselines scored{pending.length ? `; ${pending.length} open-weight models in progress` : ''}.
             </p>
           </div>
-        </Section>
-
-        <Section id="changelog" title="Changelog">
-          <ul className="max-w-prose space-y-2 text-[15px] leading-[24px] text-ink2">
-            <li>
-              <span className="num font-semibold text-ink">{asOf}</span> · {VERSION}, preliminary.{' '}
-              {done.filter((r) => r.kind !== 'baseline').length} models and {done.filter((r) => r.kind === 'baseline').length}{' '}
-              classical baselines scored{pending.length ? `; ${pending.length} open-weight models in progress` : ''}.
-            </li>
-          </ul>
         </Section>
       </main>
 

@@ -85,11 +85,10 @@ export default function ReasoningFigure({ reasoning, rows, data }) {
           </div>
         );
       })}
-      <div className="mt-5 max-w-prose space-y-2 text-[13px] leading-[21px] text-ink2">
-        <p>Each point covers all 32 studies for its task. Tokens are averaged over accepted requests, excluding retries;
-          lines connect the observed settings. Raw log loss is primary.</p>
-        <p>Low was collected earlier with a 4,096-token reasoning allowance; medium and high use 24,576.
-          Effort, token allowance and run date vary in this comparison.</p>
+      <div className="mt-5 max-w-[46rem] space-y-2 text-[13px] leading-[21px] text-ink2">
+        <p>Each point is all 32 studies for its task; tokens are averaged over accepted requests, excluding retries.
+          Low ran earlier with a 4,096-token reasoning allowance, medium and high with 24,576, so effort, allowance and
+          run date all vary.</p>
       </div>
       <details className="mt-4 text-[13px] text-ink2">
         <summary className="focus-ring w-fit cursor-pointer text-ink">Values and compute</summary>
