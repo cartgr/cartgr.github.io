@@ -29,6 +29,7 @@ details.guide { background: var(--paper); border: 1px solid var(--line); border-
 details.guide summary { cursor: pointer; font-weight: 600; }
 details.guide ul { margin: 8px 0 4px; padding-left: 18px; font-size: 14px; }
 details.guide li { margin: 3px 0; }
+.gp { margin: 10px 0 4px; font-size: 14px; }
 .bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
 .meter { flex: 1 1 200px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; min-width: 120px; }
 .meter i { display: block; height: 100%; background: var(--accent); width: 0; }
@@ -91,16 +92,30 @@ textarea { font: inherit; font-size: 14px; width: 100%; min-height: 52px; paddin
   </form>
 
   <div id="app" hidden style="display:grid;gap:14px">
-    <details class="guide">
-      <summary>How to decide (read once before starting)</summary>
+    <details class="guide" open>
+      <summary>How to decide (read once before starting; click to fold away)</summary>
+      <p class="gp"><b>What you see.</b> A <b>claim</b> is one point from the information pack the jurors were given: a short name, the point in one sentence, and (as bullets) the figures, dates or names the pack gives for it. The <b>transcript</b> is a recording of a small-group table discussion, cut into lines. A line is a chunk of talk, not one sentence, and it can contain several people speaking; there are no speaker names. The grey lines above it are <b>context</b> only. Judge the highlighted line.</p>
+
+      <p class="gp"><b>Question 1: is it a mention?</b> Answer <b>Yes</b> only if all three hold.</p>
       <ul>
-        <li><b>Only jurors count.</b> Skip facilitators, presenters, experts, and text read aloud from the pack or a worksheet. A juror reporting what they heard ("she said the pipes are from the fifties") counts. Lines have no speaker labels; if unsure who is talking, assume a juror.</li>
-        <li><b>It must be put forward as true.</b> Statements count, including hedged ones ("I think it's about 8 million"), ones inside an opinion ("it's not fair that renters pay X" asserts X), and ones with a tag ("…isn't it?"). Genuine questions, proposals or wishes ("they should…"), hypotheticals, personal experiences, and bare topics or lists don't count.</li>
-        <li><b>It must say what this claim says</b>: one of its particulars (a figure, date, name, rule, who pays, a direction of change) or its core point in the juror's own words, about the same subject. A wrong version still counts ("20 million people by 2050" for an 8 million claim).</li>
-        <li><b>Earlier lines</b> are shown only to help you work out what "it" or "that" refers to. Judge the highlighted line.</li>
-        <li><b>Specific</b> = the juror states a particular, right or wrong, in any form ("a third", "fifty bucks", a programme name). <b>Vague</b> = they state the claim's point without one ("there's less rain coming in now").</li>
-        <li><b>Unfaithful</b> = what they say contradicts the claim: a different figure, direction, who, what or when. "About 8 million" for 8 million is fine. Disagreeing with a correctly stated claim is still faithful.</li>
+        <li><b>A juror says it.</b> Jurors are the members of the public deliberating. Skip facilitators, presenters, experts, and text read aloud from the pack or a worksheet. A juror reporting what they heard ("she said the pipes are from the fifties") counts. If you can't tell who is talking, assume a juror.</li>
+        <li><b>It's put forward as true.</b> Statements count, including hedged ones ("I think it's about 8 million"), ones inside an opinion ("it's not fair that renters pay X" states X), ones with a tag ("…isn't it?"), and an answer to a question. Questions, proposals or wishes ("they should…"), hypotheticals, personal stories, and bare topic words ("the inflows, yeah") don't count.</li>
+        <li><b>It says what this claim says</b>, about the same subject: either one of the claim's particulars or its main point in the juror's own words. A wrong or garbled version still counts ("20 million people by 2050" for an 8 million claim). Talking about the same topic without saying the claim's point does not.</li>
       </ul>
+      <p class="gp">Use <b>Unsure</b> only when you've read it carefully and genuinely can't decide (for example the line is too garbled). It's better than guessing; add a note saying why.</p>
+
+      <p class="gp"><b>Question 2: specific or vague?</b> A <b>particular</b> is a concrete detail: a number in any form ("8 million", "a third", "fifty bucks"), a date or year, a named programme, place or organisation, or a precise rule (who pays, what is allowed).</p>
+      <ul>
+        <li><b>Specific</b>: the juror states at least one particular, right or wrong. "Melbourne's going to hit 8 million by 2050."</li>
+        <li><b>Vague</b>: the juror states the claim's point without any particular. "There's going to be a lot more people in Melbourne."</li>
+      </ul>
+
+      <p class="gp"><b>Question 3 (specific only): faithful?</b> Compare the juror's particulars with the claim's.</p>
+      <ul>
+        <li><b>Faithful</b>: it matches, allowing for rounding and casual wording ("about 8 million" for 8.2 million). A juror who states the claim correctly but disagrees with it ("8 million by 2050, I don't buy it") is still faithful.</li>
+        <li><b>Unfaithful</b>: it contradicts the claim: a different figure, direction (up versus down), who, what or when ("20 million by 2050").</li>
+      </ul>
+      <p class="gp">Vague mentions skip this question: without a particular there is little to check.</p>
     </details>
 
     <div class="bar">
@@ -138,7 +153,7 @@ textarea { font: inherit; font-size: 14px; width: 100%; min-height: 52px; paddin
         </div>
       </div>
       <div class="q">
-        <div class="label">3 · If yes: faithful to the claim?</div>
+        <div class="label">3 · If specific: faithful to the claim?</div>
         <div class="opts" data-field="faith">
           <button type="button" data-v="Faithful"><kbd>F</kbd>Faithful</button>
           <button type="button" data-v="Unfaithful"><kbd>X</kbd>Unfaithful</button>
@@ -152,7 +167,7 @@ textarea { font: inherit; font-size: 14px; width: 100%; min-height: 52px; paddin
         <span class="spacer"></span>
         <select id="jump" aria-label="Jump to case"></select>
       </div>
-      <div class="hint">Keys: Y / N / U, then S / V and F / X · Enter or → for next · ← back. A case is done when question 1 is answered (and 2 and 3 if yes).
+      <div class="hint">Keys: Y / N / U, then S / V and F / X · Enter or → for next · ← back. A case is done when question 1 is answered (plus 2 if yes, and 3 if specific).
         · <button class="linkbtn" id="dl" type="button">Download my answers</button></div>
     </article>
   </div>
@@ -247,6 +262,7 @@ async function start(id) {
   LID = id; store.set("jl_lid", id);
   $("idform").hidden = true; $("app").hidden = false; $("who").textContent = id;
   try { Object.assign(A, JSON.parse(store.get(localKey()) || "{}")); pending = JSON.parse(store.get(pendKey()) || "{}"); } catch (e) {}
+  if (Object.keys(A).length) document.querySelector("details.guide").open = false;  // returning labeller: fold the guide
   buildJump(); goFirstOpen(); render();
   if (!ENDPOINT) { status("No server configured: answers stay on this device.", "warn"); return; }
   status("Loading your saved answers…");
@@ -264,7 +280,7 @@ async function start(id) {
 }
 
 // ---------- labelling UI ----------
-const done = a => a && a.mention && (a.mention !== "yes" || (a.band && a.faith));
+const done = a => a && a.mention && (a.mention !== "yes" || a.band === "vague" || (a.band === "specific" && a.faith));
 function goFirstOpen() { const k = CASES.findIndex(c => !done(A[c.id])); i = k < 0 ? 0 : k; }
 function counts() {
   const n = CASES.filter(c => done(A[c.id])).length;
@@ -285,7 +301,7 @@ function render() {
   $("text").textContent = c.text;
   const yes = a.mention === "yes";
   document.querySelectorAll(".opts").forEach(g => {
-    const f = g.dataset.field, off = f !== "mention" && !yes;
+    const f = g.dataset.field, off = f === "band" ? !yes : f === "faith" ? !(yes && a.band === "specific") : false;
     g.closest(".q").setAttribute("aria-disabled", String(off));
     g.querySelectorAll("button").forEach(b => { b.disabled = off; b.setAttribute("aria-pressed", String(a[f] === b.dataset.v)); });
   });
@@ -303,6 +319,7 @@ function set(patch) {
   const id = CASES[i].id;
   A[id] = Object.assign({ mention: null, band: null, faith: null, note: "" }, A[id], patch, { t: Date.now() });
   if (patch.mention && patch.mention !== "yes") { A[id].band = null; A[id].faith = null; }
+  if (patch.band === "vague") A[id].faith = null;
   queue(id);
   render(); buildJump();
 }
@@ -329,6 +346,7 @@ document.addEventListener("keydown", e => {
   if (map[k]) {
     const [f, v] = map[k];
     if (f !== "mention" && a.mention !== "yes") return;
+    if (f === "faith" && a.band !== "specific") return;
     e.preventDefault(); set({ [f]: v });
     if (done(A[CASES[i].id]) && !(f === "mention" && v === "yes")) next();
   } else if (e.key === "ArrowRight" || e.key === "Enter") { e.preventDefault(); next(); }
