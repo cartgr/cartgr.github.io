@@ -35,9 +35,11 @@ export default function Profile() {
       </div>
       <div className="clear-both" />
 
-      {/* Links sit below both columns, so the rule spans the full measure */}
-      <hr className="border-stone-200 mt-[30.5px] mb-[28px]" />
-      <SocialLinks />
+      {/* Links close out the profile. No rule here: the page's one divider is the
+          hairline on the section label that follows. */}
+      <div className="mt-6">
+        <SocialLinks />
+      </div>
     </div>
   );
 }

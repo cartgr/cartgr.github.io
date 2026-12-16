@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from 'react';
+import Link from 'next/link';
 import publicationsData from '../data/publications.json';
 import { trackEvent } from './Analytics';
 
@@ -36,6 +37,50 @@ export default function Publications() {
           </div>
         </div>
       ))}
+    </section>
+  );
+}
+
+/* Home page: only the papers flagged `"selected": true` in publications.json,
+   newest first, with a pointer to the full list. */
+export function SelectedPublications() {
+  const { workingPapers, publications } = publicationsData;
+  const selected = [
+    ...workingPapers,
+    ...Object.keys(publications)
+      .sort((a, b) => b - a)
+      .flatMap((year) => publications[year]),
+  ].filter((paper) => paper.selected);
+
+  if (selected.length === 0) return null;
+
+  return (
+    <section className="w-full min-w-0">
+      {/* A label rather than a headline: set at heading size it competes with the
+          paper titles directly beneath it. Small tracked caps read as a different
+          kind of thing, and the hairline is the page's one divider. */}
+      <div className="flex items-center gap-4 mb-8">
+        <h2
+          className="text-[0.8rem] uppercase tracking-[0.14em] text-stone-500 shrink-0"
+          style={serif}
+        >
+          Selected Publications
+        </h2>
+        <div className="h-px flex-1 bg-stone-200" />
+      </div>
+      <div className="space-y-12">
+        {selected.map((paper) => (
+          <Publication key={paper.id} {...paper} />
+        ))}
+      </div>
+      <p className="mt-12 text-[0.95rem] text-stone-500" style={serif}>
+        <Link
+          href="/publications"
+          className="hover:text-stone-900 hover:underline underline-offset-[3px] decoration-stone-300"
+        >
+          All publications →
+        </Link>
+      </p>
     </section>
   );
 }

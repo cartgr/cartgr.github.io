@@ -4,6 +4,7 @@
     "2026": [
       {
         "id": 11,
+        "selected": true,
         "title": "Embeddings for Preferences, Not Semantics",
         "authors": [
           "Carter Blair",
@@ -23,6 +24,7 @@
       },
       {
         "id": 10,
+        "selected": true,
         "title": "The Structure of Bridging",
         "authors": [
           "Carter Blair",
@@ -43,6 +45,7 @@
       },
       {
         "id": 7,
+        "selected": true,
         "title": "Generating Fair Consensus Statements with Social Choice on Token-Level MDPs",
         "authors": [
           "Carter Blair",
@@ -90,6 +93,7 @@
       },
       {
         "id": 6,
+        "selected": true,
         "title": "Reflective Verbal Reward Design for Pluralistic Alignment",
         "authors": [
           "Carter Blair",
