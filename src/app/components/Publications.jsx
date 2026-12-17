@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import publicationsData from '../data/publications.json';
+import { paperPath } from '../lib/publications';
 import { trackEvent } from './Analytics';
 
 const serif = { fontFamily: 'EB Garamond, var(--font-cardo), serif' };
@@ -108,6 +109,59 @@ const LINKS = [
   ['modelLink', 'Model'],
 ];
 
+const paperLinks = (pub) => LINKS.filter(([key]) => pub[key]);
+
+/* The author list and the link row are exported because the per-paper page
+   (publications/[slug]) shows the same two things and should not drift from the list. */
+export function Authors({ authors, alphabeticalOrder }) {
+  return (
+    <>
+      {alphabeticalOrder && (
+        <span className="relative group inline-block mr-1">
+          <span className="text-stone-400 cursor-help">(α-β)</span>
+          <span
+            className="absolute left-0 top-full pt-1.5 opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-50"
+            aria-hidden="true"
+          >
+            <span className="block bg-stone-800 text-stone-100 text-[0.8rem] px-3 py-1.5 whitespace-nowrap">
+              alphabetical author order
+            </span>
+          </span>
+        </span>
+      )}
+      {authors.map((author, i) => (
+        <span key={author}>
+          <span className={author === 'Carter Blair' ? 'text-stone-800' : undefined}>
+            {author}
+          </span>
+          {i < authors.length - 1 && <span className="text-stone-400">, </span>}
+        </span>
+      ))}
+    </>
+  );
+}
+
+export function PaperLinks({ pub }) {
+  return (
+    <>
+      {paperLinks(pub).map(([key, label], i) => (
+        <span key={key} className="flex items-center">
+          {i > 0 && <span className="text-stone-300 mx-2">·</span>}
+          <a
+            href={pub[key]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-stone-900 hover:underline underline-offset-[3px] decoration-stone-300"
+            onClick={() => trackEvent('click_paper_link', 'publication', `${pub.title} - ${label}`)}
+          >
+            {label}
+          </a>
+        </span>
+      ))}
+    </>
+  );
+}
+
 function Publication(pub) {
   const {
     title,
@@ -127,36 +181,22 @@ function Publication(pub) {
     setExpanded((v) => !v);
   };
 
-  const links = LINKS.filter(([key]) => pub[key]);
+  const links = paperLinks(pub);
 
   return (
     <article>
+      {/* The title is the way in to the paper's own page, for readers and for crawlers following links */}
       <h3 className="text-[1.3rem] text-stone-900 leading-snug" style={serif}>
-        {title}
+        <Link
+          href={paperPath(pub)}
+          className="hover:underline underline-offset-[4px] decoration-1 decoration-stone-300"
+        >
+          {title}
+        </Link>
       </h3>
 
       <p className="text-[0.9rem] text-stone-500 mt-2 leading-snug" style={serif}>
-        {alphabeticalOrder && (
-          <span className="relative group inline-block mr-1">
-            <span className="text-stone-400 cursor-help">(α-β)</span>
-            <span
-              className="absolute left-0 top-full pt-1.5 opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-50"
-              aria-hidden="true"
-            >
-              <span className="block bg-stone-800 text-stone-100 text-[0.8rem] px-3 py-1.5 whitespace-nowrap">
-                alphabetical author order
-              </span>
-            </span>
-          </span>
-        )}
-        {authors.map((author, i) => (
-          <span key={author}>
-            <span className={author === 'Carter Blair' ? 'text-stone-800' : undefined}>
-              {author}
-            </span>
-            {i < authors.length - 1 && <span className="text-stone-400">, </span>}
-          </span>
-        ))}
+        <Authors authors={authors} alphabeticalOrder={alphabeticalOrder} />
       </p>
 
       {venues && venues.length > 0 && (
@@ -202,20 +242,7 @@ function Publication(pub) {
         className="mt-4 flex items-center flex-wrap text-[0.85rem] text-stone-500"
         style={serif}
       >
-        {links.map(([key, label], i) => (
-          <span key={key} className="flex items-center">
-            {i > 0 && <span className="text-stone-300 mx-2">·</span>}
-            <a
-              href={pub[key]}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-stone-900 hover:underline underline-offset-[3px] decoration-stone-300"
-              onClick={() => trackEvent('click_paper_link', 'publication', `${title} - ${label}`)}
-            >
-              {label}
-            </a>
-          </span>
-        ))}
+        <PaperLinks pub={pub} />
         {abstract && (
           <span className="flex items-center">
             {links.length > 0 && <span className="text-stone-300 mx-2">·</span>}

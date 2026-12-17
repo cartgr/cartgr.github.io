@@ -4,6 +4,7 @@
     "2026": [
       {
         "id": 11,
+        "slug": "embeddings-for-preferences",
         "selected": true,
         "title": "Embeddings for Preferences, Not Semantics",
         "authors": [
@@ -24,6 +25,7 @@
       },
       {
         "id": 10,
+        "slug": "structure-of-bridging",
         "selected": true,
         "title": "The Structure of Bridging",
         "authors": [
@@ -45,6 +47,7 @@
       },
       {
         "id": 7,
+        "slug": "generating-fair-consensus-statements",
         "selected": true,
         "title": "Generating Fair Consensus Statements with Social Choice on Token-Level MDPs",
         "authors": [
@@ -64,6 +67,7 @@
     "2025": [
       {
         "id": 8,
+        "slug": "probably-approximately-consensus",
         "title": "Probably Approximately Consensus: On the Learning Theory of Finding Common Ground",
         "authors": [
           "Carter Blair",
@@ -77,10 +81,12 @@
         ],
         "tldr": "We model consensus as an interval in opinion space and give PAC-learning guarantees for finding it. The aim is to maximize expected agreement over a distribution of issues while accounting for how salient each issue is.",
         "abstract": "A primary goal of online deliberation platforms is to identify ideas that are broadly agreeable to a community of users through their expressed preferences. Yet, consensus elicitation should ideally extend beyond the specific statements provided by users and should incorporate the relative salience of particular topics. We address this issue by modelling consensus as an interval in a one-dimensional opinion space derived from potentially high-dimensional data via embedding and dimensionality reduction. We define an objective that maximizes expected agreement within a hypothesis interval where the expectation is over an underlying distribution of issues, implicitly taking into account their salience. We propose an efficient Empirical Risk Minimization (ERM) algorithm and establish PAC-learning guarantees. Our initial experiments demonstrate the performance of our algorithm and examine more efficient approaches to identifying optimal consensus regions. We find that through selectively querying users on an existing sample of statements, we can reduce the number of queries needed to a practical number.",
-        "paperLink": "/papers/prob_approx_consensus.pdf"
+        "paperLink": "/papers/prob_approx_consensus.pdf",
+        "arxivLink": "https://arxiv.org/abs/2604.21811"
       },
       {
         "id": 9,
+        "slug": "deliberative-machines",
         "title": "Deliberative Machines: From Reflective Dialogue to Fair Consensus with Language Models and Social Choice",
         "authors": [
           "Carter Blair"
@@ -93,6 +99,7 @@
       },
       {
         "id": 6,
+        "slug": "reflective-verbal-reward-design",
         "selected": true,
         "title": "Reflective Verbal Reward Design for Pluralistic Alignment",
         "authors": [
@@ -105,12 +112,14 @@
         ],
         "tldr": "We use a language model to help people reflect on their values through dialogue, and we turn what they say into an individualized reward model. It is 9-12% more accurate than non-reflective methods, and it is also more sample efficient than supervised learning.",
         "abstract": "AI agents are commonly aligned with \"human values\" through reinforcement learning from human feedback (RLHF), where a single reward model is learned from aggregated human feedback and used to align an agent's behavior. However, human values are not homogeneous--different people hold distinct and sometimes conflicting values. Aggregating feedback into a single reward model risks disproportionately suppressing minority preferences and unique perspectives. To address this, we present a novel reward modeling approach for learning individualized reward models. Our approach uses a language model to guide users through reflective dialogues where they critique agent behavior and construct their preferences. This personalized dialogue history, containing the user's reflections and critiqued examples, is then used as context for another language model that serves as an individualized reward function for evaluating new trajectories. In studies with 30 participants, our method achieved a 9-12% improvement in accuracy over non-reflective language-based reward models while being vastly more sample efficient than traditional supervised learning methods.",
-        "paperLink": "/papers/reflective_reward_design.pdf"
+        "paperLink": "/papers/reflective_reward_design.pdf",
+        "arxivLink": "https://arxiv.org/abs/2506.17834"
       }
     ],
     "2024": [
       {
         "id": 4,
+        "slug": "altared-environments",
         "title": "Altared Environments: The Role of Normative Infrastructure in AI Alignment",
         "authors": [
           "Rakshit Trivedi",
@@ -130,6 +139,7 @@
       },
       {
         "id": 5,
+        "slug": "normative-modules",
         "title": "Normative Modules: A Generative Agent Architecture for Learning Norms that Supports Multi-Agent Cooperation",
         "authors": [
           "Atrisha Sarkar",
@@ -149,6 +159,7 @@
       },
       {
         "id": 1,
+        "slug": "liquid-ensemble-selection",
         "title": "Liquid Ensemble Selection For Continual Learning",
         "authors": [
           "Carter Blair",
@@ -167,6 +178,7 @@
       },
       {
         "id": 2,
+        "slug": "quantifying-emotional-responses",
         "title": "Quantifying Emotional Responses to Immutable Data Characteristics and Designer Choices in Data Visualizations",
         "authors": [
           "Carter Blair",
