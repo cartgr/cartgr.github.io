@@ -10,7 +10,9 @@ export const metadata = {
 export default function Home() {
   return (
     <div className="bg-paper">
-      <main className="max-w-[52rem] mx-auto p-4 pb-12">
+      {/* Pulled up in single column: the centred photo sits alone under the masthead there, so the
+          full inset reads as a void. This leaves 40px below the masthead, close to the section gap. */}
+      <main className="max-w-[52rem] mx-auto px-4 pt-0 -mt-2 md:mt-0 md:pt-4 pb-12">
         <Profile />
         <div className="mt-[43.5px]">
           <SelectedPublications />
